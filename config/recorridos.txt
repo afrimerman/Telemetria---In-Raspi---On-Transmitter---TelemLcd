@@ -1,0 +1,6 @@
+r0 s21 cv2 s29 cv3 s24 cv4 s27 s20 cv1 TY=C
+r1 s22 cv1 s20 s27 cv4 s25 cv3 s29 cv2 TY=C
+r4 s6 cv3 s2 s8 s7 s18 cv14 cv17 s9 s19 s15 s12 TY=A
+r2 s10  s1  s3  s4  s5 s28 s29 s6  s0  s7  s8  s9 TY=C
+r3 s16 s15 s14 s13 s12 s11 s3 s2 s27 s26 s25 s24 s23 s22 s21 s20 s19 s18 s17 TY=C
+r7 s9 cv2 s8 s7 s11 cv14 cv10 s3 s19 s4 s12 TY=C

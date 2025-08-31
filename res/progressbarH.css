@@ -1,0 +1,14 @@
+progressbar {
+     /*background-color: #d3d3d3; Background color of the progress bar */
+    background-color: #000000;
+}
+
+progressbar trough {
+   /* background-color: #cccccc;  The color of the trough (empty space) */
+    background-color: #d3d3d3; /* The color of the trough (empty space) */
+}
+
+progressbar progress {
+     /*background-color: #76c7c0; The color of the progress itself */
+    background-color: #FFFF00; /* The color of the progress itself */
+}

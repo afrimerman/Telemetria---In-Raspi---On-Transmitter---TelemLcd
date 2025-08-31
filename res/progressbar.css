@@ -1,0 +1,33 @@
+progressbar {
+     background-color: #d3d3d3; /* Background color of the progress bar */
+    /*background-color: #000000;*/
+    min-height: 20px; /* Ajuste del grosor de la barra */
+    border-radius: 10px;
+	
+}
+
+progressbar trough {
+   /* background-color: #cccccc;  The color of the trough (empty space) */
+   background-color: #d3d3d3;
+     min-height: 20px; /* Ajuste del grosor del espacio vacío */
+     border-radius: 10px;
+}
+
+progressbar progress {
+     /*background-color: #76c7c0; The color of the progress itself */
+    background-color: #FFD700;
+    min-height: 20px; /* Ajuste del grosor de la barra de progreso */
+    border-radius: 10px;        /* Redondeado de la base */
+}
+
+progressbar.vertical progress {
+    background-color: #FFD700; /* Color de la barra de progreso vertical */
+    min-width: 20px; /* Ajuste del grosor para la barra vertical */
+    border-radius: 10px;        /* Redondeado de la base */
+}
+
+progressbar.vertical trough {
+    background-color: #d3d3d3;  /* Color de la base gris */
+    min-width: 20px;            /* Ajuste del grosor de la base vertical */
+    border-radius: 10px;        /* Redondeado de la base */
+}

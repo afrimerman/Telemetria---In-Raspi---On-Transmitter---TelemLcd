@@ -1,0 +1,8 @@
+0  1  12  4  0  D  P Mangarativa
+1  1   9  5  1  D  P Marplatense
+2  1   4  2  2  D  P Del_Oeste_UK
+3  3  22  4  3  S  P De_Oriente
+4  4  31  3  4  D  P De_los_Andes
+5  2  11  7  3  D  M Amtrack_USA
+6  1   3  5  2  D  M Tren_Yashresh
+8  1   3  3  1  D  M Tren_Num_8

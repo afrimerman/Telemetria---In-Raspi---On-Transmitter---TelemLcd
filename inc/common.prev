@@ -1,0 +1,471 @@
+/*
+ * common.h
+ * For both trix projects
+ *
+ * Created on: Jun 22, 2022
+ * Author: Ariel F
+ */
+
+#ifndef COMMON_H_
+#define COMMON_H_
+
+
+#define IP4 4
+#define IP6 6
+#define USING_SIMPLE_GPIO
+//#define USING_CLASS_GPIO // ejemplo en esta carpeta zipped
+
+#define MAX_NUM_OF_TRAINS       10
+#define MAX_NUM_OF_SENSORS      200
+#define MAX_NUM_OF_RECORRIDOS   10
+#define MAX_DEVICES_PER_TRACK   35
+#define NUM_OF_CLI_RASPIS       4
+#define IP_RP_BASE              "10.100.102.111"
+#define RELES_PER_RASPI         8
+#define DEBUG_MODE
+
+//#define USING_BASE_TIME_100_mSec
+//#define USING_BASE_TIME_10_mSec
+//#define USING_BASE_TIME_5_Sec
+
+#ifdef DEVICE_TRIX_BRAIN
+	#define USING_BASE_TIME_10_mSec
+#endif
+
+#ifdef DEVICE_TRIX_LCD
+	#define USING_BASE_TIME_100_mSec
+	#define WITH_GRAPHIC_GTK
+	#define ON 	1
+	#define OFF 0
+#endif
+
+#ifdef WITH_GRAPHIC_GTK
+#endif
+
+
+#ifndef WITH_GRAPHIC_GTK
+    #define TRUE 1
+    #define FALSE 0
+#endif
+
+
+#ifdef USING_BASE_TIME_10_mSec 
+	#define TIME_BASE       10 // 10 milliseconds
+	#define TIME_100_mSEC  	(TIME_BASE * 1)  // 100 milliseconds
+    #define TIME_200_mSEC	(TIME_100_mSEC *2)
+    #define TIME_300_mSEC	(TIME_100_mSEC *3)
+	#define TIME_400_mSEC	(TIME_100_mSEC *4)
+	#define TIME_500_mSEC	(TIME_100_mSEC *5)	
+	#define TIME_700_mSEC	(TIME_100_mSEC *7)	
+	#define TIME_800_mSEC	(TIME_100_mSEC *8)	
+	#define TIME_900_mSEC	(TIME_100_mSEC *9)
+	#define TIME_1000_mSEC	(TIME_100_mSEC *10)
+	#define TIME_1_SEC		(TIME_BASE * 10)
+	#define TIME_2_SEC		(TIME_1_SEC * 2)
+	#define TIME_3_SEC		(TIME_1_SEC * 3)
+	#define TIME_4_SEC		(TIME_1_SEC * 4)
+	#define TIME_5_SEC		(TIME_1_SEC * 5)
+	#define TIME_10_SEC		(TIME_1_SEC * 10)
+	#define TIME_15_SEC		(TIME_1_SEC * 15)
+	#define TIME_20_SEC		(TIME_1_SEC * 20)
+	#define TIME_25_SEC		(TIME_1_SEC * 25)
+	#define TIME_30_SEC		(TIME_1_SEC * 30)
+#endif
+
+#ifdef USING_BASE_TIME_100_mSec 
+	#define TIME_BASE       100 // 100 milliseconds
+	#define TIME_100_mSEC  	1   // 100 milliseconds
+    #define TIME_200_mSEC	(TIME_100_mSEC *2)
+    #define TIME_300_mSEC	(TIME_100_mSEC *3)
+	#define TIME_400_mSEC	(TIME_100_mSEC *4)
+	#define TIME_500_mSEC	(TIME_100_mSEC *5)	
+	#define TIME_700_mSEC	(TIME_100_mSEC *7)	
+	#define TIME_800_mSEC	(TIME_100_mSEC *8)	
+	#define TIME_900_mSEC	(TIME_100_mSEC *9)
+	#define TIME_1000_mSEC	(TIME_100_mSEC *10)
+	#define TIME_1_SEC		(TIME_100_mSEC *10)
+	#define TIME_2_SEC		(TIME_1_SEC * 2)
+	#define TIME_3_SEC		(TIME_1_SEC * 3)
+	#define TIME_4_SEC		(TIME_1_SEC * 4)
+	#define TIME_5_SEC		(TIME_1_SEC * 5)
+	#define TIME_10_SEC		(TIME_1_SEC * 10)
+	#define TIME_15_SEC		(TIME_1_SEC * 15)
+	#define TIME_20_SEC		(TIME_1_SEC * 20)
+	#define TIME_25_SEC		(TIME_1_SEC * 25)
+	#define TIME_30_SEC		(TIME_1_SEC * 30)
+#endif
+	
+#ifdef USING_BASE_TIME_5_Sec 
+	#define TIME_BASE 		5	// 5 seconds
+	#define TIME_5_SEC		1
+	#define TIME_10_SEC		(TIME_5_SEC * 2)
+	#define TIME_15_SEC		(TIME_5_SEC * 3)
+	#define TIME_20_SEC		(TIME_5_SEC * 4)
+	#define TIME_25_SEC		(TIME_5_SEC * 5)
+	#define TIME_30_SEC		(TIME_5_SEC * 6)
+#endif
+
+
+// idle loop time
+#define TIME_50_mS_BASE_IDLE_LOOP     115116
+#define TIME_100_mS_BASE_IDLE_LOOP    230231
+#define TIME_03_SEC_BASE_IDLE_LOOP   6906931
+#define TIME_10_SEC_BASE_IDLE_LOOP  23023104
+#define TIME_30_SEC_BASE_IDLE_LOOP  69069312
+#define TIME_60_SEC_BASE_IDLE_LOOP 138138624
+//#define TIME_FOR_RESTART_SECURITY TIME_10_MIN_BASE_1_SEC
+//#define TIME_FOR_RESTART_SECURITY TIME_30_MIN_BASE_1_SEC
+
+
+#define ST_TRAIN_IN_MAIN_STATION_STOPPED        0
+#define ST_TRAIN_ALEATORY_STOPPED               1
+#define ST_TRAIN_RUNNING_AT_VELOC_MIN			2
+#define ST_TRAIN_RUNNING_AT_VELOC_MODE_MIN      3
+#define ST_TRAIN_RUNNING_AT_VELOC_LOW_MAX       4
+#define ST_TRAIN_RUNNING_AT_VELOC_MAX           5
+#define ST_TRAIN_WAITTING_QUE_SE_DESOCUPE_VIA   6
+#define ST_TRAIN_WAITTING_TRAIN_IN_NEXT_TRAMO   7
+#define ST_TRAIN_FIND_MAIN_STATION              8
+
+#define ST_LCD_POWER_UP                         20
+#define ST_LCD_IN_SIMULATION_MODE               30
+#define ST_LCD_IN_NORMAL_RUNNING_MODE           40
+#define ST_LCD_REFRESHING_DINAMICS_ELEMENTS     50
+
+
+#define TRACE0(S, F) {if(F) printf(S);}
+#define TRACE1(S, X, F) {if(F) printf(S,X);}
+#define TRACE2(S, X, Y, F) {if(F) printf(S,X,Y);}
+#define TRACE3(S, X, Y, Z, F) {if(F) printf(S,X,Y,Z);}
+#define TRACE4(S, X, Y, Z, W, F) {if(F) printf(S,X,Y,Z,W);}
+#define TRACE5(S, X, Y, Z, W, R, F) {if(F) printf(S,X,Y,Z,W,R);}
+#define TRACE6(S, X, Y, Z, W, R, U, F) {if(F) printf(S,X,Y,Z,W,R,U);}
+#define TRACE7(S, X, Y, Z, W, R, U, V, F) {if(F) printf(S,X,Y,Z,W,R,U,V);}
+#define TRACE8(S, X, Y, Z, W, R, U, V, T, F) {if(F) printf(S,X,Y,Z,W,R,U,V,T);}
+#define TRACE9(S, X, Y, Z, W, R, U, V, T, L, F) {if(F) printf(S,X,Y,Z,W,R,U,V,T,L);}
+//TRACE2("InitTask READ_RT_CLOCK_YATUSH_STATE  %d  %d\r\n",g_AcInverter_InitTaskCompMotorGotRxEchoOnDriverParameters,g_AcInverter_InitTaskCounter, g_AcInverterACPrintFlag);
+//AC_INVERTER_EXTERN __bit g_AcInverterACPrintFlag;
+
+
+struct RaspiStr {
+   int relTime1[RELES_PER_RASPI];
+   int relTime2[RELES_PER_RASPI];
+   char mode[RELES_PER_RASPI];
+   char relStatus[RELES_PER_RASPI];
+   char raspiConnected;
+};
+
+enum {
+    PROCESS_INIT             = 10,
+    PROCESS_STANDARD_RUNNING,
+};
+
+
+struct sensorStateStruct {
+    char sensorActive;
+};
+
+typedef enum {
+	LOW=0,
+	HIGH=1
+}PIN_VALUE;
+
+#ifdef DEVICE_TRIX_BRAIN
+	typedef enum {
+		PULSE='P', 	// 0,1,0
+		TOOGLE='T',	// if 1 -> 0 , or if 0 -> 1
+		CYCLIC='C',	// Ton,Toff
+		STOP='S',    // stop and go to toogle
+		OFF='F',		// off
+		ON='N'		// on
+	}RELE_WORK_MODE;
+#endif
+
+
+typedef struct {
+	short px;
+	short py;
+	short angle;
+	char  curvature; // [-10,10]  0: recta
+}
+sensorData;
+
+
+typedef struct {
+	char pTrainName[50];
+	char TrainTrajectNumber; // trayecto a utilizar
+	char TrainNumOfVagons;
+	char TrainNumOfLocomotives;
+	char TrainMaxVelocity;
+	char TrainType; // passagers 'P' or mercancias 'M' Default ' '.....
+	char TrainActive; // D=Disable  F=Foward R=Reverse S=Stopped
+	char TrainDirection; //  1 foward 2 reward
+	char TrainInMainStation;
+    short LastSensorPressed;// number of sensor Index
+    char OnSensor;  		// TRUE or FALSE
+    char statusTrain;
+    char graphToogle;
+    unsigned int grToogleTime;
+}trainsStr;
+
+
+typedef struct {
+    short numOfSectorHandler;   					// cantidad de sensores que atraviesa el recorrido
+    short devicesInTraject[MAX_DEVICES_PER_TRACK];  // Sensores Que Componen El Recorrido
+    char devicesType[MAX_DEVICES_PER_TRACK];       	// can be 's' or 'v'
+    char ciclicoOabierto;       					// 'C' 'A'
+}
+strRecorrido;
+
+
+#endif /* COMMON_H_ */
+
+
+
+//                   comportamiento y datos ++
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+//---------------------------------------------------------------------
+/*
+
+
+Pantalla 800 x 480 pixels
+ViasPic  800 x 418 pixels (Dejando lugar para la barra de arriba) 
+
+
+// Dividir los trayectos en secciones, relacionado con el numero de sensores por trayecto.
+                                                                                                Recorrido 1
+                                                            -------S6---------------------S7----------------------------\
+                                                           /                                                             \
+|------------------------TR1--------------------|-------- / --TR2----|-----------------TR1--------------|                 \
+    xxT1                                                 /                                                                 \
+>-------S0----------------S1-------------------S2--------------------S3----------S4----------S5--------->                   \
+                                                       / cruce movil                                                         \
+    xxxxxT2                                           /                                                                       \
+>>--------------S0-----------------S1-----------------------------------------S2----------------------->>                      \
+                                                    / cruce                                                                     S8
+                                                   /                       /---S5---------------------->>>>                      \
+    xxxxxxxxxxT3  xxT4    Recorrido 0,1           /                       /                                                       \
+>>>-------------S0-----------------S1------------------------------------------------------S2--------------------------------S3---------------S9-->>>
+                                                   Y movil              / cruce                       Recorrido 0
+>>>>----------------------------------------------------------------S4-/
+                       Recorrido 2
+
+
+
+
+
+
+               /-------------s22----------\                                               /----------s25----------------\
+              /                            \                                             /                               \
+------s20----/---------------s21------------\------s23--------s28-----s26---------------/------------s24------------------\----s27------------------------
+reco 0 ---> cv1                            cv2            <--- reco 1                  cv3                                cv4
+
+                                             -----------------s29-----------------------
+										   cv2        solo sin s23 y sin s26           cv3
+
+
+explainrecorridos.txt
+example
+r0 s21 cv2 s29 cv3 s24 cv4 s27 s20 cv1
+r0:  recorrido 0
+s21: sensor 21     // estacion principal
+cv2: cambio via 2
+s29:
+cv3:
+s24:
+cv4:
+s27:
+s20:
+cv1:
+
+
+recorridos.txt
+r0 s21 cv2 s29 cv3 s24 cv4 s27 s20 cv1
+r1 s22 cv1 s20 s27 cv4 s25 cv3 s29 cv2
+
+
+sensor.txt
+// NumSensor  Px  Py angle curv action1 action2
+// 0 		748 226  85 	-2
+// 1          47 212 115     0
+// 2          31 218  90     0
+// 3          66  74  40     2
+// 4         335 228 280    -2
+// 28         10  28  35     0   255     255  
+// 20        120  20  22     1
+// 26        126  26 226    -3
+// 29        129  29 129    -2   cv2     cv3
+// 23        123  23 123    -1   cv2     255
+
+typedef struct {
+	usigned char une1a;
+	usigned char une1b;
+	usigned char une2a;
+	usigned char une2b;
+}
+cambioViaStr;
+
+// NumCV  NivelLogico  une1a une1b une2a une2b
+2             0          21    23   255   255 
+2             1          22    23   255   255
+  // en una frace
+
+2 21 23 255 255 22 23 255 255
+
+   
+
+action:
+   0 : verify next section of the travel.
+   1 : Need: verify next section of the travel and action on CV (cambio de via)
+   2 : Need: verify next section of the travel and action on CV accorde the dirrection
+
+typedef struct {
+	short px;
+	short py;
+	short angle;
+	char  curvature; // [-10,10]  0: recta
+}
+sensorData;
+
+
+typedef struct {
+	char numOfSensors;         // cantidad de sensores que atraviesa el recorrido
+	char sensorsInTraject[15]; // Sensores Que Componen El Recorrido
+	char ciclicoOabierto; // 'C' 'A'
+}
+strRecorrido;
+
+strRecorrido recorrido[NUM_OF_RECORRIDOS];
+
+void recorridosInit(void)
+{
+	recorrido[0].numOfSensors = 7;
+	recorrido[0].sensorsInTraject[0] = 20;  // |               |
+	recorrido[0].sensorsInTraject[1] = 21;  // |               |
+	recorrido[0].sensorsInTraject[2] = 23;  // |               |
+	recorrido[0].sensorsInTraject[3] = 28;  // V  foward       ^  reverse
+	recorrido[0].sensorsInTraject[4] = 26;  // |               |
+	recorrido[0].sensorsInTraject[5] = 24;  // |               |
+	recorrido[0].sensorsInTraject[6] = 27;  // |               |
+
+	recorrido[1].numOfSensorsAndCV = 5;
+	recorrido[1].ciclicoOabierto = 'C';
+	recorrido[1].sensorsInTraject[0] = 0x2700;
+	recorrido[1].sensorsInTraject[0] = 0x0004;
+	recorrido[1].sensorsInTraject[1] = 0x2400;
+	recorrido[1].sensorsInTraject[0] = 0x0003;
+	recorrido[1].sensorsInTraject[2] = 0x2900;
+	recorrido[1].sensorsInTraject[0] = 0x0002;
+	recorrido[1].sensorsInTraject[3] = 0x2100;
+	recorrido[1].sensorsInTraject[0] = 0x0001;
+	recorrido[1].sensorsInTraject[4] = 0x2000;
+
+
+
+
+	recorrido[0].numOfSensorInRecorrido = 5;
+	recorrido[0].ciclicoOabierto = 'C';
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[0] = 0;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[1] = 1;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[2] = 2;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[3] = 3;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[4] = 9;
+	
+	recorrido[1].numOfSensorInRecorrido = 6;
+	recorrido[1].ciclicoOabierto = 'C';
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[0] = 0;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[1] = 1;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[2] = 6;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[3] = 7;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[4] = 8;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[5] = 9;
+
+	or
+
+	recorrido[0].numOfSensorInRecorrido = 6;
+	recorrido[0].ciclicoOabierto = 'C';
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[0] = 20;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[1] = 21;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[2] = 23;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[3] = 26;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[4] = 24;
+	recorrido[0].NumOfSensoresQueComponeElRecorrido[5] = 25;
+
+	recorrido[1].numOfSensorInRecorrido = 6;
+	recorrido[1].ciclicoOabierto = 'C';
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[0] = 26;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[1] = 23;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[2] = 22;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[3] = 20;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[4] = 27;
+	recorrido[1].NumOfSensoresQueComponeElRecorrido[5] = 25;
+}
+
+
+
+
+
+// cada tren tiene su trayecto
+// Ejemplo1:
+   trenes que se enfrentan y uno espera al otro
+// Ejemplo2:
+   dos que comparten un tramo, al entrar en ese tramo ver que esta libre y ocuparlo
+// Ejemplo3:
+   en un cruce ver que no ocurre nada
+
+
+https://github.com/antonio-fiol/tren#readme
+
+
+///////////////////////////////////////////////////////////////////////
+char sensor[NUM_OF_SENSORS];
+
+#define SENSOR_TYPE_ONY_POSITION 	1
+#define SENSOR_TYPE_BEFORE_CHOISE	2
+#define SENSOR_TYPE_BEFORE_TEST_OCUPPED	3
+#define SENSOR_ACTIVE	4
+
+void sensorsInit(void)
+{
+	sensor[0] = SENSOR_TYPE_ONY_POSITION;
+	sensor[1] = SENSOR_TYPE_BEFORE_CHOISE;
+	sensor[2] = SENSOR_TYPE_ONY_POSITION;
+	sensor[3] = SENSOR_TYPE_BEFORE_TEST_OCUPPED;
+}
+///////////////////////////////////////////////////////////////////////
+
+enum {
+    E_END_OF_CONFIGURATION                            = -1,
+    E_RUN_WITHOUT_STOPPING                            = 0,
+    E_STOP_BEFORE_LOADING_FPGA                        = 1,
+    E_STOP_BEFORE_LOADING_DRIVER                      = 2,
+    E_STOP_BEFORE_ENABLING_IP_FORWARDING              = 3,
+    //E_STOP_BEFORE_CONFIGURATION_OF_ETH,
+    E_STOP_BEFORE_CONFIGURATION_BR                    = 4,
+    E_STOP_BEFORE_CONFIGURATION_OF_DRIVER             = 5,
+};
+
+enum {
+    E_IP_ADDRESS_LENGTH                               = 16,
+    E_NUMBER_OF_ERRORS                                = 50,
+    E_LENGTH_OF_ERROR_MESSAGE                         = 1024,
+    E_LENGTH_OF_COMMAND                               = 128,
+    E_DEFAULT_STRING_LENGTH                           = 256,
+    E_MAX_SIZE_OF_FILENAME                            = 256,
+    E_MAX_PORT_NUM                                    = 65535,
+    E_MIN_PORT_NUM                                    = 1024,
+    E_MAX_FILE_SIZE                                   = 32000000,
+    E_DEFAULT_NOT_FOUND_SCHEDULING_VECTOR             = 1,
+    E_DEFAULT_NOT_FOUND_RELAY_ENABLE_VECTOR           = 1,
+    E_INIT_RELAY_ENABLE_VECTOR                        = 0,
+    E_RELAY_ENABLED                                   = 1,
+    E_MAX_REBOOT_TIMEOUT                              = 1000,
+    E_DEFAULT_FREQUENCY_LOOP_GAIN_NOT_FIRST           = 5,
+    E_BW_STRING_LENGTH                                = 10,
+    E_POLICY_SECTION_STRING_LENGTH                    = 20,
+};  */

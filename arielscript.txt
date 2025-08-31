@@ -1,0 +1,18 @@
+# Connect
+# open sftp://pi:Ariel123@10.100.102.222/
+open sftp://pi:Ariel123@10.100.102.222/home/pi/projects/graphicTrix/Code/ponerAca/
+# Change remote directory
+# cd /home/pi/projects/graphicTrix/Code/ponerAca
+
+# Download file to the local directory
+put "D:\\My Documents\\Trix\\Code\\lcd\\Code\\folderTest" *.*
+
+
+# Force binary mode transfer
+# option transfer binary
+# Download file to the local directory d:
+# get examplefile.txt d:
+# Disconnect
+close
+# Exit WinSCP
+exit

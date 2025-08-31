@@ -1,0 +1,110 @@
+File: "aclaracion formato.txt"
+This file
+
+-----------------------------------------------------------------------------------------
+"trenes.txt"
+TrenNumero NoLocomotoras NoVagones Velocidades trayecto activo TrainType nombre
+0  1  12  4  0  0  P Mangarativa
+1  1   9  5  1  0  P Marplatense
+2  1   4  2  2  0  P Del_Oeste
+3  3  22  4  3  0  P Oriente
+4  4  31  3  4  0  P De_los_Andes
+5  2  11  7  2  1  M Amtrack
+6  1   3  5  3  1  M Tren_Yashresh
+
+struct defined in "common.h"
+
+typedef struct {
+	char * pTrainName;
+	char TrainTrajectNumber; // trayecto a utilizar
+	char TrainNumOfVagons;
+	char TrainNumOfLocomotives;
+	char TrainMaxVelocity;
+	char TrainType; // passagers 'P' or mercancias 'M' Default ' '.....
+	char TrainActive; // 0 no active
+	char TrainDirection; //  1 foward 2 reward
+	char TrainInMainStation;
+} trainsStr;
+
+
+trainsStr  trains[MAX_NUM_OF_TRAINS];
+-----------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------
+"sensor.txt"
+NoSensor px py angle curvature
+0  748 226  85 -2
+1   47 212 115  0
+2   31 218  90  0
+3   66  74  40  2
+4  335 228 280 -2
+5  374 303 260 -2
+6  648 331  20 -1
+7  611  67 180 -2
+8  416 225 -45  0
+9  373 273 -45  0
+10 194 345 180  0
+11 390 234 -75  0
+12 404 282 -75  0
+13 413 310 -70  0
+14 462 359 -25 -1
+15 561 394 -10 -1
+16 667 392   5 -1
+17 736 378  30 -2
+18 790 250  95 -1
+19 722  85 130 -2
+20 576  55 190 -2
+21 490 105 220  0
+22 412 193 220  0
+23 367 242 220  0
+24 327 286 220  0
+25 294 324 220  0
+26 237 372 210  1
+27  89 369 140  2
+28 394 326 -45  0
+29 472 337   0  0
+-----------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------
+"recorridos.txt"
+FUNCTION IN TWO PROYECTS
+NoRecorrido SensorOCanbiodeViaN ciclicoOAbierto
+
+r0 s21 cv2 s29 cv3 s24 cv4 s27 s20 cv1 TY=C
+r1 s22 cv1 s20 s27 cv4 s25 cv3 s29 cv2 TY=C
+r4 s6 cv3 s2 s8 s7 s18 cv14 cv17 s9 s19 s15 s12 TY=A
+r2 s10  s1  s3  s4  s5 s28 s29  s6  s0  s7  s8  s9 TY=C
+r3 s16 s15 s14 s13 s12 s11  s3  s2 s27 s26 s25 s24 s23 s22 s21 s20 s19 s18 s17 TY=C
+
+typedef struct {
+    short numOfSectorHandler;   // cantidad de sensores que atraviesa el recorrido
+    short devicesInTraject[MAX_DEVICES_PER_TRACK];  // Sensores Que Componen El Recorrido
+    char devicesType[MAX_DEVICES_PER_TRACK];       // can be 's' or 'v'
+    char ciclicoOabierto;       // 'C' 'A'
+}
+strRecorrido;
+
+strRecorrido recorrido[MAX_NUM_OF_RECORRIDOS];
+-----------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------
+"commandTrix.txt"
+ commands periodical format : ( to see dinamica )
+ Format to send:
+    |   0  |  | 1 |  | 2 |  | 3 |  | 4 |   // In this example are 5 trains
+Tr R 0 10 D 1 3 S 1 5 F 0 7 F 1 0  // Tr = trains, 
+                                                 // F=Foward R=Reverse S=Stopped D=Disable, 
+                                                 // 0 or 1 in sensor now
+                                                 // Number is the last sensor or now
+-----------------------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------

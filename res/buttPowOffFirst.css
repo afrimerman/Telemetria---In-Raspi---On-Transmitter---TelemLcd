@@ -1,0 +1,8 @@
+button {
+    /* background-image: repeating-linear-gradient(90deg, #f1c40f, #f39c12 10px); Rayas horizontales */
+    background-image: linear-gradient(#eb9a13, #eccf9e);
+    color: red;                                         /* Texto blanco */
+    border-radius: 18px;                                /* Bordes redondeados */
+    font-weight: bold;                                  /* Texto en negrita */
+    padding: 5px;                                       /* Espacio interno */
+}
